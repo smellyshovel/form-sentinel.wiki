@@ -57,4 +57,4 @@ form.validationRules = {
 };
 ```
 
-Every constraint has its own possible values and are described in [Available Constraints](#) article.
+Every constraint has its own possible values and are described in [Available Constraints](https://github.com/smellyshovel/form-sentinel/wiki/Available-Constraints) article.
