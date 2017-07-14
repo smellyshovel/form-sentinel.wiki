@@ -41,4 +41,20 @@ This will work as well.
 >     "text-field-three": {} // the input with the name `text-field-three` doesn't exist
 > };
 > ```
-> No errors, everythings just fine, but constraints for the `text-field-three` will be ignored.
+> Won't cause any errors.
+
+## The structure of the single property of the `validationRules` object
+
+As you may have been noticed already, each of the properties of the `validationRules` object are `object`'s too. Futhermore, their types **must** be `object`'s, no exceptions. Each of those contains names (type of name is `string`) of the validation constraints and the `messages` object optional.
+```javascript
+form.validationRules = {
+    "text-field-two": {
+        length: {is: 5},
+        messages: {
+            length: "must be 5 characters long"
+        }
+    }
+};
+```
+
+Every constraint has its own possible values and are described in [Available Constraints](#) article.
