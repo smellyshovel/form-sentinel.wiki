@@ -98,7 +98,7 @@ _Possible values:_
     * minimum or maximum (or both)
       If the `length` property is an object with `minimum` or `maximum` property of type `number` (or both of then) and defined above others then validation will be failed if the length of the field's value is less than `minimum` value or more than `maximum`.
 
-Each of this object may also optionally contain a trim property that acts like the ["trim object"](#trim-object).
+Each of this objects may also optionally contain a trim property like the one in the ["trim object"](#trim-object).
 
 _Examples:_
 ```javascript
