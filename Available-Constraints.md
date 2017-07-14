@@ -1,0 +1,51 @@
+All the fields that could be validated via Form Sentinel are devided into 2 groups: *single* fields and *multiple* fields.
+1. *Single* fields are the fields with type of:
+    * `text`
+    * `password`
+    * `hidden`
+    * `email`
+    * `number`
+    * `search`
+    * `tel`
+    * `url`
+1. *Multiple* fields are the fields with type of:
+    * `checkbox`
+    * `radio`
+
+Such a division is due to the naming convention of HTML `input` elements. In particular you can give the same `name` attribute to several `input`'s with type of `checkbox` or `radio`:
+```html
+<form>
+    <input type="checkbox" name="check" value="1">
+    <input type="checkbox" name="check" value="2">
+    <!-- OK -->
+</form>
+```
+but you can't do this with, for exmple, two fields with type of `text`:
+```html
+<form>
+    <input type="text" name="text-field">
+    <input type="text" name="text-field">
+    <!-- BAD -->
+</form>
+```
+
+The other reason is that you probably won't want to check the value of the picked by user `radio` button's value to exactly match the specified length (cause you specifying them manually when writing your HTML). Nevertheless, you may want to make sure that user didn't change the value of `radio` button in his browser before form submission.
+
+So in this case we need to separate available validation constraints for *single* fieldes from *multiple* ones.
+
+## Available validations for *single* fields
+Available validation for *single* fields are:
+* [presence](#)
+* [absence](#)
+* [length](#)
+* [numericality](#)
+* [confirms](#)
+* [format](#)
+
+(Click on the validation constraint name to get additional information about it)
+
+## Available validations for *multiple* fields
+There is only one available validation right now, but, frankly speaking, it covers all that you might need to check, I hope:
+* [check](#)
+
+(Click on the validation constraint name to get additional information about it)
