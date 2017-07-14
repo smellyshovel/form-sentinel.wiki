@@ -50,4 +50,4 @@ There is only one available validation right now, but, frankly speaking, it cove
 
 (Click on the validation constraint name to get additional information about it)
 
-## [`presence` validation](#presence-validation)
+### [`presence` validation](#presence-validation)
