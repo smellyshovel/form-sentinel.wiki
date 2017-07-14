@@ -52,14 +52,36 @@ There is only one available validation right now, but, frankly speaking, it cove
 
 ## *Single* validations described
 ### [`presence` validation](#presence-validation)
-_Makes sure that certain field is not empty._  
-_Possible values:_
-1. Boolean
-    * `true` - the value *must not* be empty
-1. Array
-    First element of array must be
+_Makes sure that certain field is not empty._
 
+_Possible values:_
+1. `boolean`  
+    If type of value is `boolean` and the value is `true` then validation will be failed if this field is empty.
+1. `array`
+    `presence` validation can also handle an `array` value. In this case the first element must be `true` (of type `boolean`) and the second is ["trim object"](#trim-object).
+
+_Examples:_
+```javascript
+presence: true
+```
+```javascript
+presence: [true, {trim: true}]
+```
 
 ### [`absence` validation](#absence-validation)
+_Opposite to `presence` validation. Makes sure that certain field **is** empty._
 
+_Possible values:_
+1. `boolean`  
+    If type of value is `boolean` and the value is `true` then validation will be failed if this field *is not* empty.
+1. `array`
+    `absence` validation can also handle an `array` value. In this case the first element must be `true` (of type `boolean`) and the second is ["trim object"](#trim-object).
+
+_Examples:_
+```javascript
+absence: true
+```
+```javascript
+absence: [true, {trim: true}]
+```
 ## *Multiple* validations described
