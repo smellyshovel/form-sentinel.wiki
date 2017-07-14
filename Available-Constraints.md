@@ -37,7 +37,7 @@ So in this case we need to separate available validation constraints for *single
 Available validation for *single* fields are:
 * [presence](#presence-validation)
 * [absence](#absence-validation)
-* [length](#)
+* [length](#length-validation)
 * [numericality](#)
 * [confirms](#)
 * [format](#)
@@ -84,4 +84,34 @@ absence: true
 ```javascript
 absence: [true, {trim: true}]
 ```
+
+### [`length` validation](#length-validation)
+_Makes sure that the value of the field is long/short enough_
+
+_Possible values:_
+1. `object`  
+    This object may contain *only* one of three following properties. Other will be ignored.
+    * is  
+      If the `length` property is an object with `is` property of type `number` and defined above others then validation will be failed if the length of the field's value doesn't exactly match the given in `is` property length.
+    * in
+      If the `length` property is an object with `in` property of type `array` and defined above others then validation will be failed if the length of the field's value is not between `in[0]` and `in[1]`.
+    * minimum or maximum (or both)
+      If the `length` property is an object with `minimum` or `maximum` property of type `number` (or both of then) and defined above others then validation will be failed if the length of the field's value is less than `minimum` value or more than `maximum`.
+
+Each of this object may also optionally contain a trim property that acts like the ["trim object"](#trim-object).
+
+_Examples:_
+```javascript
+length: {is: 3, trim: true}
+```
+```javascript
+length: {in: [3, 5]}
+```
+```javascript
+length: {maximum: 5}
+```
+```javascript
+length: {minimum: 3, maximum: 5, trim: true}
+```
+
 ## *Multiple* validations described
