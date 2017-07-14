@@ -35,7 +35,7 @@ So in this case we need to separate available validation constraints for *single
 
 ## Available validations for *single* fields
 Available validation for *single* fields are:
-* [presence](#)
+* [presence](#presence-validation)
 * [absence](#)
 * [length](#)
 * [numericality](#)
@@ -49,3 +49,5 @@ There is only one available validation right now, but, frankly speaking, it cove
 * [check](#)
 
 (Click on the validation constraint name to get additional information about it)
+
+## [`presence`](#presence-validation) validation
