@@ -45,7 +45,7 @@ This will work as well.
 
 ## The structure of the single property of the `validationRules` object
 
-As you may have been noticed already, each of the properties of the `validationRules` object are `object`'s too. Futhermore, their types **must** be `object`'s, no exceptions. Each of those contains names (type of name is `string`) of the validation constraints and the `messages` object optional.
+As you may have been noticed already, each of the properties of the `validationRules` object are `object`'s as well. Futhermore, their types **must** be `object`'s, no exceptions. Each of those contains names (of `string` type) of the validation constraints and the `messages` object optional.
 ```javascript
 form.validationRules = {
     "text-field-two": {
