@@ -36,7 +36,7 @@ So in this case we need to separate available validation constraints for *single
 ## Available validations for *single* fields
 Available validation for *single* fields are:
 * [presence](#presence-validation)
-* [absence](#)
+* [absence](#absence-validation)
 * [length](#)
 * [numericality](#)
 * [confirms](#)
@@ -50,4 +50,16 @@ There is only one available validation right now, but, frankly speaking, it cove
 
 (Click on the validation constraint name to get additional information about it)
 
+## *Single* validations described
 ### [`presence` validation](#presence-validation)
+_Makes sure that certain field is not empty._  
+_Possible values:_
+1. Boolean
+    * `true` - the value *must not* be empty
+1. Array
+    First element of array must be
+
+
+### [`absence` validation](#absence-validation)
+
+## *Multiple* validations described
