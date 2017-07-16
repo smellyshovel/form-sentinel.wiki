@@ -17,7 +17,7 @@ Such a division is due to the naming convention of HTML `input` elements. In par
 <form>
     <input type="checkbox" name="check" value="1">
     <input type="checkbox" name="check" value="2">
-    <!-- OK -->
+    <!-- GREAT -->
 </form>
 ```
 but you can't do this with, for exmple, two fields with type of `text`:
@@ -38,9 +38,9 @@ Available validation for *single* fields are:
 * [presence](#presence-validation)
 * [absence](#absence-validation)
 * [length](#length-validation)
-* [numericality](#)
-* [confirms](#)
-* [format](#)
+* [numericality](#numericality-validation)
+* [confirms](#confirms-validation)
+* [format](#format-validation)
 
 (Click on the validation constraint name to get additional information about it)
 
@@ -113,5 +113,55 @@ length: {maximum: 5}
 ```javascript
 length: {minimum: 3, maximum: 5, trim: true}
 ```
+
+### [`numericality` validation](#numericality-validation)
+_Makes sure that the value of the field is/isn't numeric_
+
+_Possible values:_
+1. `boolean`
+    * `true`
+    If the `numericality` property set to `true` then validation will be failed if the field's value contains something except number either Integer or Float.
+    * `false`
+    If the `numericality` property set to `false` then validation will be failed if the field's value contains only number either Integer or Float.
+    > This is currently just placeholder. In the future this validation may become the one that makes sure that field has no numbers at all or can even dissapear at all.
+
+_Examples:_
+```javascript
+numericality: true
+```
+```javascript
+numericality: false
+```
+
+### [`confirms` validation](#confirms-validation)
+_Makes sure that the value of the field is the same as one that specified as this constraint's value_
+
+_Possible values:_
+1. `string`
+    Must contain the `name` of the target element.
+
+_Examples:_
+```javascript
+confirms: "name"
+```
+In this case validation will be failed if the value of this field is not the same as the value of the field with `name` "name";
+
+### [`format` validation](#format-validation)
+_Makes sure that the value of the field is the same as one that specified as this constraint's value_
+
+_Possible values:_
+_Possible values:_
+1. `object`  
+    This object may contain *only* one of two following properties. Other will be ignored.
+    * `with`
+      Gets `RegExp` as its value. Validation will be failed if there were found no matches between field's value and given `RegExp`.
+    * `without`
+      Gets `RegExp` as its value. Validation will be failed if there was found at least one match between field's value and given `RegExp`.
+
+_Examples:_
+```javascript
+format: /\W/
+```
+> *Notice*, that there is a `Validation.format` getter available, that returns an object with some predefined `RegExp`'s in it.
 
 ## *Multiple* validations described
