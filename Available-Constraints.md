@@ -35,18 +35,18 @@ So in this case we need to separate available validation constraints for *single
 
 ## Available validations for *single* fields
 Available validation for *single* fields are:
-* [presence](#presence-validation)
-* [absence](#absence-validation)
-* [length](#length-validation)
-* [numericality](#numericality-validation)
-* [confirms](#confirms-validation)
-* [format](#format-validation)
+* [`presence`](#presence-validation)
+* [`absence`](#absence-validation)
+* [`length`](#length-validation)
+* [`numericality`](#numericality-validation)
+* [`confirms`](#confirms-validation)
+* [`format`](#format-validation)
 
 (Click on the validation constraint name to get additional information about it)
 
 ## Available validations for *multiple* fields
 There is only one available validation right now, but, frankly speaking, it covers all that you might need to check, I hope:
-* [check](#)
+* [`check`](#check-validation)
 
 (Click on the validation constraint name to get additional information about it)
 
@@ -150,7 +150,6 @@ In this case validation will be failed if the value of this field is not the sam
 _Makes sure that the value of the field is the same as one that specified as this constraint's value_
 
 _Possible values:_
-_Possible values:_
 1. `object`  
     This object may contain *only* one of two following properties. Other will be ignored.
     * `with`
@@ -165,3 +164,8 @@ format: /\W/
 > *Notice*, that there is a `Validation.format` getter available, that returns an object with some predefined `RegExp`'s in it.
 
 ## *Multiple* validations described
+### [`check` validation](#check-validation)
+_Description_
+_Possible values:_
+_Examples:_
+
