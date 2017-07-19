@@ -165,7 +165,16 @@ format: /\W/
 
 ## *Multiple* validations described
 ### [`check` validation](#check-validation)
-_Description_
 _Possible values:_
+1. `string`
+    * `"some"`
+    Ensures that at least one checkbox or radion button of set (collection of checkboxes or radion buttons with same name) is checked.
+    * `"none"`
+    Ensures that none of the checkbox or radion button set are checked.
+    * `"every"`
+    Ensures that each checkbox or radio button from set is checked.
+1. `object`
+    1. `value` key contains a string with a value of checkbox or radio button that must be checked.
+    2. `only` key contains `boolean` indicating either it's nessesary that only this checkbox or radio button must be checked or at least this one.
 _Examples:_
 
