@@ -177,4 +177,20 @@ _Possible values:_
     1. `value` key contains a string with a value of checkbox or radio button that must be checked.
     2. `only` key contains `boolean` indicating either it's nessesary that only this checkbox or radio button must be checked or at least this one.
 _Examples:_
-
+```javascript
+checked: "every"
+```
+```javascript
+checked: "some"
+```
+```javascript
+checked: {
+    value: "val"
+}
+```
+```javascript
+checked: {
+    value: "val",
+    only: true
+}
+```
