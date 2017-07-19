@@ -9,11 +9,11 @@ Each string represents one event that will dispatch `validation` event. Possible
 1. `submit`  
     Adds a `submit` event listener to the `form`. Happens on a `form` submission.
     > *Notice*, that it also prevents form submission, so you should manually submit your form afterwards (probobly if the `form` has no validation errors).
-1. `blur`
+1. `blur`  
     Adds a `blur` event to every `form`'s field. Happens when the field losses the focus.
-1. `change`
+1. `change`  
     Adds a `change` event to every `form`'s field. Happens when the field losses the focus *and* if the value of field have been changed.
-1. `keyup`
+1. `keyup`  
     Adds a `keyup` event to every `form`'s field. Happens when the key is pressed on the field.
     > *Notice*, this event is not complete yet.
 
@@ -23,8 +23,9 @@ form.validateOn = ["submit", "change"];
 // validation will take place on a form submission and on a field's value change after the focus loss.
 ```
 
-## `object`
+## `object`  
 Keys of the object must represent events that happen with definit fields. Available events are:
+
 1. `change`
 1. `blur`
 1. `keyup`
