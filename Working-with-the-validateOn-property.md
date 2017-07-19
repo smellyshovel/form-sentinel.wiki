@@ -1,0 +1,1 @@
+Actually From-Sentinel describes only the `validateOn` setter. So all the magic happens when you pass an `array` to this property
