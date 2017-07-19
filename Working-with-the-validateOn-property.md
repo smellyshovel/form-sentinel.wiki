@@ -2,6 +2,8 @@ Actually From Sentinel describes only the `validateOn` setter. So you can't read
 
 The `form`'s `validateOn` property may **only** get an `array` as a value. This array should contain any amount of `string`'s and optionally **one** `object`. Every other `object` except the very first one will be ignored.
 
+> **_IMPORTANT_** because checkboxes and radio buttons are absolutely different kind of fields they can only be validated on the form submission.
+
 ## `string`
 Each string represents one event that will dispatch `validation` event. Possible values are:
 1. `submit`  
@@ -67,3 +69,19 @@ form.validateOn = [{
 // field with `name="name"` will be validated for `presence` when it losses the focus
 ```
 > *Notice* in that in the example above even only one constraint is listed in `array`.
+
+## Examples with explanations
+```javascript
+form.validateOn = [];
+// Validation won't ever happen
+```
+```javascript
+form.validateOn = ["submit"];
+// Validation will happen on the form submission
+```
+```javascript
+form.validateOn = ["keyup", {
+    blur: ["field-one", "field-two"]
+}];
+// fields with `name`'s `field-one` and `field-two` will be validated when they loss focus. Every other field **including** them will be validated when it's value has been changed and focus on then have been lost.
+```
