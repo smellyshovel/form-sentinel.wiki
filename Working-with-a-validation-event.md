@@ -90,7 +90,7 @@ All the error messages for the definite field are stored in the `validationError
 ## Examples of usage
 
 ```javascript
-form.addEventListener("validation, function(event) {
+form.addEventListener("validation", function(event) {
     if (event.detail.validation.passed) {
         makeSmtnWithCorrectedFields(form.correctedFields);
         if (event.detail.toggledBy === "submit") form.submit();
